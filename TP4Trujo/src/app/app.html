@@ -1,0 +1,65 @@
+
+<div class="container mt-4">
+
+<div class="card mx-auto" style="max-width: 400px;">
+<div class="card-body text-center">
+
+<img [src]="urlFoto" class="rounded-circle mb-3" width="120"
+ [style.opacity]="estaOnline ? 1: 0.5" 
+ [ngClass]="{
+    'border border-success border-3':estaOnline,
+    'border border-secundary border-3': !estaOnline
+}">
+
+<h4>{{nombre}}</h4>
+<p class="text-muted">{{usuario}}</p>
+
+<span class="badge mb-2" [ngClass]="estaOnline ? 'bg-success' : 'bg-secondary'">
+
+    {{estaOnline ? 'online' : 'desconectado'}}
+
+</span>
+
+<p class="mt-2">{{bio}}</p>
+
+
+<p>
+<strong>{{seguidores}}</strong> seguidores -
+<strong>{{seguidos}}</strong> seguidos
+</p>
+
+<button class="btn me-2" [ngClass]="siguiendo ? 'btn-success' : 'btn-primary'" (click)="toggleSeguir()">
+    {{siguiendo ? 'siguiendo' : 'seguir'}}
+</button>
+
+<button class="btn btn-outline-secondary" (click)="toggleOnline()">
+    {{estaOnline ? 'desconectarme' : 'conectarme'}}
+</button>
+
+</div>
+</div>
+
+<div class="mx-auto mt-4" style="max-width: 400px;">
+<h5>Publicaciones</h5>
+
+@for (pub of publicaciones; track pub.id){
+
+
+<div class="card mb-2">
+
+    <div class="card-body d-flex justify-content-between">
+<p class="mb-0">{{pub.texto}}</p>
+
+<button class="btn btn-sm btn-autline-danger" (click)="darlike(pub)">
+    ❤️ {{pub.likes}}
+</button>
+
+    </div>
+
+</div>
+
+}
+
+</div>
+
+</div>
